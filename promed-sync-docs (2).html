@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promed Sync — Documentação</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+  :root{--bg:#0a0c0f;--bg2:#111419;--bg3:#181c23;--border:#1e2530;--accent:#00d4aa;--accent2:#0099ff;--text:#c8d0dc;--text-dim:#5a6478;--text-bright:#e8edf5;--tg:#0d2e22;--tgt:#00d4aa;--tb:#0a1e35;--tbt:#4db8ff;--ty:#2a1e08;--tyt:#f0a832;--tr:#2a0e10;--trt:#f05060;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-weight:300;line-height:1.7;font-size:14px;}
+  .shell{display:flex;min-height:100vh;}
+  nav{width:240px;min-width:240px;background:var(--bg2);border-right:1px solid var(--border);padding:28px 0;position:sticky;top:0;height:100vh;overflow-y:auto;}
+  .nav-logo{padding:0 20px 24px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+  .nav-logo .sys{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;}
+  .nav-logo .title{font-size:16px;font-weight:600;color:var(--text-bright);margin-top:4px;}
+  .nav-logo .sub{font-size:11px;color:var(--accent);font-family:'IBM Plex Mono',monospace;margin-top:2px;}
+  nav a{display:flex;align-items:center;gap:10px;padding:7px 20px;color:var(--text-dim);text-decoration:none;font-size:12.5px;transition:all .15s;border-left:2px solid transparent;}
+  nav a:hover{color:var(--text);background:var(--bg3);}
+  nav a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(0,212,170,.04);}
+  nav a .num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-dim);min-width:18px;}
+  .nav-section{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);padding:16px 20px 6px;}
+  main{flex:1;max-width:900px;padding:48px 56px;overflow-x:hidden;}
+  .page-header{padding-bottom:32px;border-bottom:1px solid var(--border);margin-bottom:48px;}
+  .page-header .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.1em;margin-bottom:10px;}
+  .page-header h1{font-size:30px;font-weight:600;color:var(--text-bright);line-height:1.2;}
+  .page-header p{margin-top:12px;color:var(--text);max-width:560px;font-size:14.5px;}
+  .badge-row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;}
+  .badge{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 9px;border-radius:3px;letter-spacing:.05em;}
+  .bg{background:var(--tg);color:var(--tgt);}
+  .bb{background:var(--tb);color:var(--tbt);}
+  .by{background:var(--ty);color:var(--tyt);}
+  .section{margin-bottom:56px;scroll-margin-top:24px;}
+  .section-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px;}
+  .section-num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.2);padding:3px 8px;border-radius:3px;white-space:nowrap;margin-top:3px;}
+  .section-header h2{font-size:19px;font-weight:600;color:var(--text-bright);}
+  .section-header p{font-size:13.5px;color:var(--text);margin-top:4px;}
+  .dw{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:16px 8px;margin:16px 0;overflow-x:auto;}
+  .dw svg{display:block;margin:0 auto;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);padding:8px 12px;border-bottom:1px solid var(--border);}
+  td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:rgba(255,255,255,.015);}
+  .tw{background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:16px 0;}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--bg3);padding:2px 6px;border-radius:3px;color:var(--accent);}
+  .cb{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:16px 20px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text);line-height:1.8;margin:16px 0;white-space:pre;overflow-x:auto;}
+  hr{border:none;border-top:1px solid var(--border);margin:48px 0;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:6px;overflow:hidden;margin:24px 0;}
+  .stat{background:var(--bg2);padding:20px;}
+  .stat-val{font-size:26px;font-weight:600;color:var(--accent);font-family:'IBM Plex Mono',monospace;}
+  .stat-label{font-size:12px;color:var(--text-dim);margin-top:4px;}
+  .note{border-left:2px solid var(--accent);padding:12px 16px;background:rgba(0,212,170,.04);border-radius:0 4px 4px 0;font-size:13px;color:var(--text);margin:12px 0;}
+  .note strong{color:var(--accent);font-weight:600;}
+  .pv{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--tgt);}
+  .pz{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-dim);}
+  @media(max-width:900px){nav{display:none;}main{padding:32px 24px;}.stats{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav>
+  <div class="nav-logo">
+    <div class="sys">Sistema</div>
+    <div class="title">Promed Sync</div>
+    <div class="sub">Feegow → RD Station CRM</div>
+  </div>
+  <div class="nav-section">Visão Geral</div>
+  <a href="#overview" class="active"><span class="num">—</span> Arquitetura</a>
+  <div class="nav-section">Funcionalidades</div>
+  <a href="#f1"><span class="num">01</span> Sincronização Automática</a>
+  <a href="#f2"><span class="num">02</span> Criação de Deals</a>
+  <a href="#f3"><span class="num">03</span> Particular × Convênio</a>
+  <a href="#f4"><span class="num">04</span> Avanço de Stage</a>
+  <a href="#f5"><span class="num">05</span> Identificação de Serviço</a>
+  <a href="#f6"><span class="num">06</span> Correção de Produto</a>
+  <a href="#f7"><span class="num">07</span> Criação de Contato</a>
+  <a href="#f8"><span class="num">08</span> Anti-duplicidade</a>
+  <a href="#f9"><span class="num">09</span> Eventos de Marketing</a>
+  <a href="#f10"><span class="num">10</span> Normalização Telefônica</a>
+  <div class="nav-section">Referência</div>
+  <a href="#precos"><span class="num">—</span> Tabela de Preços</a>
+  <a href="#limites"><span class="num">—</span> Limitações</a>
+</nav>
+<main>
+
+<div class="page-header" id="overview">
+  <div class="eyebrow">DOCUMENTAÇÃO TÉCNICA</div>
+  <h1>Promed Sync</h1>
+  <p>Sincronização automática entre a agenda do Feegow e o RD Station CRM. Cada paciente agendado vira um deal no pipeline correto, sem nenhuma ação manual.</p>
+  <div class="badge-row">
+    <span class="badge bg">⏱ Cron 2 min</span>
+    <span class="badge bb">Feegow API</span>
+    <span class="badge bb">RD Station CRM</span>
+    <span class="badge by">RD Marketing</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-val">2 min</div><div class="stat-label">Intervalo de sincronização</div></div>
+  <div class="stat"><div class="stat-val">10</div><div class="stat-label">Limite de deals criados por rodada</div></div>
+  <div class="stat"><div class="stat-val">3</div><div class="stat-label">Camadas anti-duplicidade</div></div>
+</div>
+
+<!-- OVERVIEW DIAGRAM -->
+<div class="dw">
+<svg width="100%" viewBox="0 0 740 100" role="img">
+  <title>Visão geral do fluxo Promed Sync</title>
+  <defs>
+    <marker id="a0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="10" y="28" width="110" height="44" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+  <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="65" y="46">⏱ CRON</text>
+  <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="65" y="61">a cada 2 min</text>
+  <line x1="120" y1="50" x2="148" y2="50" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a0)"/>
+  <rect x="148" y="28" width="120" height="44" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+  <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="208" y="46">FEEGOW</text>
+  <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="208" y="61">agenda clínica</text>
+  <line x1="268" y1="50" x2="296" y2="50" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a0)"/>
+  <rect x="296" y="18" width="160" height="64" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+  <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="376" y="40">SISTEMA SYNC</text>
+  <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="376" y="55">processa agendamentos</text>
+  <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="376" y="68">e monta deals</text>
+  <line x1="456" y1="40" x2="484" y2="40" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a0)"/>
+  <line x1="456" y1="62" x2="484" y2="62" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a0)"/>
+  <rect x="484" y="18" width="128" height="32" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+  <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="548" y="34">RD STATION CRM</text>
+  <rect x="484" y="52" width="128" height="32" rx="6" fill="#2a1e08" stroke="#d48800" stroke-width="1"/>
+  <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f0a832" text-anchor="middle" dominant-baseline="central" x="548" y="68">RD MARKETING</text>
+  <line x1="612" y1="34" x2="634" y2="34" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a0)"/>
+  <line x1="612" y1="68" x2="634" y2="68" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a0)"/>
+  <rect x="634" y="18" width="96" height="64" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+  <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="682" y="36">RESUMO</text>
+  <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="682" y="52">criados</text>
+  <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="682" y="65">pendentes</text>
+</svg>
+</div>
+
+<hr>
+
+<!-- F1 -->
+<div class="section" id="f1">
+  <div class="section-header">
+    <span class="section-num">F01</span>
+    <div>
+      <h2>Sincronização Automática de Agendamentos</h2>
+      <p>Busca todos os agendamentos de hoje e amanhã no Feegow, filtrando pelos status relevantes para o CRM.</p>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Código</th><th>Status</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><td><code>1</code></td><td>Agendado</td><td>Consulta marcada, aguardando confirmação</td></tr>
+      <tr><td><code>7</code></td><td>Confirmado</td><td>Paciente confirmou presença</td></tr>
+      <tr><td><code>4</code></td><td>Atendido</td><td>Consulta realizada</td></tr>
+      <tr><td><code>5</code> e <code>6</code></td><td>Não compareceu</td><td>Paciente faltou</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 290" role="img">
+    <title>Fluxo F01 — Sincronização automática de agendamentos</title>
+    <defs>
+      <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <!-- Cron -->
+    <rect x="280" y="10" width="180" height="44" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="370" y="28">CRON dispara</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="43">GET /api/sync-rd</text>
+    <line x1="370" y1="54" x2="370" y2="74" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a1)"/>
+    <!-- Calcular datas -->
+    <rect x="270" y="74" width="200" height="44" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="92">Calcular datas</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="107">hoje + amanhã em Brasília</text>
+    <line x1="370" y1="118" x2="370" y2="138" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a1)"/>
+    <!-- GET Feegow -->
+    <rect x="240" y="138" width="260" height="44" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="370" y="156">GET /appoints/search</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="171">data_start=hoje · data_end=amanhã</text>
+    <line x1="370" y1="182" x2="370" y2="202" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a1)"/>
+    <!-- Filtrar -->
+    <rect x="270" y="202" width="200" height="44" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="220">Filtrar status</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="235">1 / 4 / 5 / 6 / 7</text>
+    <!-- Branch nenhum (left) -->
+    <line x1="270" y1="224" x2="198" y2="224" stroke="#3a4558" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" x="234" y="216">Nenhum</text>
+    <rect x="90" y="204" width="108" height="40" rx="6" fill="#2a0e10" stroke="#c0364a" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f05060" text-anchor="middle" dominant-baseline="central" x="144" y="220">total_feegow=0</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="144" y="234">encerra</text>
+    <!-- Branch encontrou (right) -->
+    <line x1="470" y1="224" x2="542" y2="224" stroke="#00d4aa" stroke-width="1" fill="none"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#00d4aa" text-anchor="middle" x="506" y="216">Encontrou</text>
+    <rect x="542" y="204" width="148" height="40" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="616" y="220">Processar cada</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="616" y="234">agendamento</text>
+    <!-- Loop label -->
+    <rect x="240" y="258" width="260" height="24" rx="4" fill="#181c23" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="270">loop para cada agendamento encontrado</text>
+  </svg>
+  </div>
+</div>
+
+<!-- F2 -->
+<div class="section" id="f2">
+  <div class="section-header">
+    <span class="section-num">F02</span>
+    <div>
+      <h2>Criação de Deals no CRM</h2>
+      <p>Para cada paciente sem deal, o sistema cria automaticamente com todas as informações do agendamento.</p>
+    </div>
+  </div>
+  <div class="cb">Nome:     MARIA SILVA - Agendado 12-05-2026 #19243
+Pipeline: Particular  (ou Convênio)
+Stage:    Agendado
+Produto:  NEUROLOGIA PEDIATRICA — R$ 450,00
+Nota:     agendamento_id:19243 | servico:NEUROLOGIA PEDIATRICA |
+          tipo:Particular | data:12-05-2026 | horario:09:30:00</div>
+
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 300" role="img">
+    <title>Fluxo F02 — Criação de deals no CRM</title>
+    <defs>
+      <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <!-- Start: agendamento sem deal -->
+    <rect x="270" y="10" width="200" height="40" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="25">Agendamento sem deal</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="40">identificado no CRM</text>
+    <line x1="370" y1="50" x2="370" y2="70" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <!-- Decision: limite -->
+    <rect x="250" y="70" width="240" height="44" rx="22" fill="#131820" stroke="#5a6478" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="87">criados ≥ 10 nesta rodada?</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="103">limite por ciclo</text>
+    <!-- Sim → pendente (right) -->
+    <line x1="490" y1="92" x2="560" y2="92" stroke="#f0a832" stroke-width="1" fill="none" marker-end="url(#a2)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f0a832" text-anchor="middle" x="525" y="84">Sim</text>
+    <rect x="560" y="72" width="148" height="40" rx="6" fill="#2a1e08" stroke="#d48800" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#f0a832" text-anchor="middle" dominant-baseline="central" x="634" y="87">pendentes++</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="634" y="102">próxima rodada</text>
+    <!-- Não → POST /deals -->
+    <line x1="370" y1="114" x2="370" y2="134" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" x="382" y="128">Não</text>
+    <rect x="250" y="134" width="240" height="40" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="370" y="149">POST /deals</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="164">nome · stage · pipeline · note</text>
+    <line x1="370" y1="174" x2="370" y2="194" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <!-- Vincular contato -->
+    <rect x="260" y="194" width="220" height="36" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="208">Vincular contato ao deal</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="222">PUT /deals/:id/contacts</text>
+    <line x1="370" y1="230" x2="370" y2="250" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <!-- Vincular produto -->
+    <rect x="260" y="250" width="220" height="36" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="264">Vincular produto com preço</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="278">POST /deals/:id/products</text>
+    <!-- Seta lateral → RD Marketing -->
+    <line x1="480" y1="268" x2="534" y2="268" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="534" y="250" width="148" height="36" rx="6" fill="#2a1e08" stroke="#d48800" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f0a832" text-anchor="middle" dominant-baseline="central" x="608" y="264">RD Marketing</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="608" y="278">evento conversão</text>
+  </svg>
+  </div>
+  <div class="note"><strong>Limite de 10 por rodada:</strong> evita sobrecarga da API. Os demais são criados nas próximas execuções do cron, contabilizados como "pendentes".</div>
+</div>
+
+<!-- F3 -->
+<div class="section" id="f3">
+  <div class="section-header">
+    <span class="section-num">F03</span>
+    <div>
+      <h2>Separação Particular × Convênio</h2>
+      <p>Identificação automática do tipo de consulta e direcionamento ao pipeline correto.</p>
+    </div>
+  </div>
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 200" role="img">
+    <title>Fluxo F03 — Separação Particular vs Convênio</title>
+    <defs>
+      <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <rect x="280" y="14" width="180" height="40" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="29">Agendamento recebido</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="44">do Feegow</text>
+    <line x1="370" y1="54" x2="370" y2="74" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+    <!-- Decision -->
+    <rect x="250" y="74" width="240" height="44" rx="22" fill="#131820" stroke="#5a6478" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="91">convenio_id preenchido?</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="107">campo do agendamento</text>
+    <!-- Não → Particular (left) -->
+    <line x1="250" y1="96" x2="178" y2="96" stroke="#3a4558" stroke-width="1" fill="none"/>
+    <line x1="178" y1="96" x2="178" y2="126" stroke="#3a4558" stroke-width="1" fill="none" marker-end="url(#a3)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" x="196" y="89">Não</text>
+    <rect x="60" y="126" width="236" height="52" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="178" y="143">Pipeline PARTICULAR</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="178" y="158">Preço cheio da consulta</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="178" y="170">ex: R$ 450,00 (Neurologia Ped.)</text>
+    <!-- Sim → Convênio (right) -->
+    <line x1="490" y1="96" x2="562" y2="96" stroke="#3a4558" stroke-width="1" fill="none"/>
+    <line x1="562" y1="96" x2="562" y2="126" stroke="#3a4558" stroke-width="1" fill="none" marker-end="url(#a3)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" x="508" y="89">Sim</text>
+    <rect x="444" y="126" width="236" height="52" rx="6" fill="#2a1e08" stroke="#d48800" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#f0a832" text-anchor="middle" dominant-baseline="central" x="562" y="143">Pipeline CONVÊNIO</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="562" y="158">Preço = R$ 0,00</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="562" y="170">stage idêntico ao particular</text>
+  </svg>
+  </div>
+</div>
+
+<!-- F4 -->
+<div class="section" id="f4">
+  <div class="section-header">
+    <span class="section-num">F04</span>
+    <div>
+      <h2>Avanço Automático de Stage</h2>
+      <p>Mudanças de status no Feegow são refletidas automaticamente no CRM na próxima rodada do cron.</p>
+    </div>
+  </div>
+  <!-- State machine -->
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 180" role="img">
+    <title>Máquina de estados — ciclo de vida do deal</title>
+    <defs>
+      <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="a4g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#00d4aa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="a4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#c0364a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <!-- START dot -->
+    <circle cx="36" cy="72" r="12" fill="#00d4aa" opacity=".8"/>
+    <line x1="48" y1="72" x2="76" y2="72" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a4)"/>
+    <!-- Agendado -->
+    <rect x="76" y="52" width="138" height="40" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="145" y="68">Agendado</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="145" y="82">paciente marca</text>
+    <!-- → Confirmado -->
+    <line x1="214" y1="72" x2="252" y2="72" stroke="#00d4aa" stroke-width="1.2" fill="none" marker-end="url(#a4g)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="233" y="64">confirma</text>
+    <rect x="252" y="52" width="138" height="40" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="321" y="68">Confirmado</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="321" y="82">presença confirmada</text>
+    <!-- → Atendido -->
+    <line x1="390" y1="72" x2="430" y2="72" stroke="#00d4aa" stroke-width="1.2" fill="none" marker-end="url(#a4g)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="410" y="64">realizada</text>
+    <rect x="430" y="52" width="138" height="40" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="499" y="68">Atendido</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="499" y="82">consulta realizada</text>
+    <!-- END dot -->
+    <line x1="568" y1="72" x2="606" y2="72" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a4)"/>
+    <circle cx="620" cy="72" r="12" fill="none" stroke="#00d4aa" stroke-width="2" opacity=".5"/>
+    <circle cx="620" cy="72" r="7" fill="#00d4aa" opacity=".5"/>
+    <!-- Não compareceu box -->
+    <rect x="252" y="130" width="246" height="36" rx="6" fill="#2a0e10" stroke="#c0364a" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#f05060" text-anchor="middle" dominant-baseline="central" x="375" y="145">Não compareceu</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="375" y="159">paciente faltou — deal mantido</text>
+    <!-- Agendado → Não comp. -->
+    <path d="M145 92 Q145 148 252 148" stroke="#c0364a" stroke-width="1" stroke-dasharray="4 3" fill="none" marker-end="url(#a4r)"/>
+    <!-- Confirmado → Não comp. -->
+    <path d="M321 92 Q321 148 252 148" stroke="#c0364a" stroke-width="1" stroke-dasharray="4 3" fill="none" marker-end="url(#a4r)"/>
+    <!-- Labels falta -->
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" x="110" y="122">falta</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" x="290" y="122">falta</text>
+  </svg>
+  </div>
+</div>
+
+<!-- F5 -->
+<div class="section" id="f5">
+  <div class="section-header">
+    <span class="section-num">F05</span>
+    <div>
+      <h2>Identificação e Vínculo do Serviço Correto</h2>
+      <p>O sistema resolve o nome do procedimento e localiza o produto no RD CRM em até 3 tentativas.</p>
+    </div>
+  </div>
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 240" role="img">
+    <title>Fluxo F05 — Identificação de produto em 3 tentativas</title>
+    <defs>
+      <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="a5g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#00d4aa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <!-- Header -->
+    <rect x="260" y="8" width="220" height="36" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="22">procedureNome resolvido</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="36">campo ou busca /procedures</text>
+    <!-- Arrows down to each box -->
+    <line x1="370" y1="44" x2="110" y2="74" stroke="#3a4558" stroke-width="1" fill="none" stroke-dasharray="3 3" marker-end="url(#a5)"/>
+    <line x1="370" y1="44" x2="370" y2="74" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <line x1="370" y1="44" x2="630" y2="74" stroke="#3a4558" stroke-width="1" fill="none" stroke-dasharray="3 3" marker-end="url(#a5)"/>
+    <!-- T1 -->
+    <rect x="10" y="74" width="200" height="56" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="110" y="90">Tentativa 1 — Nome exato</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="110" y="105">Busca string idêntica</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="110" y="120">no catálogo RD CRM</text>
+    <!-- T2 -->
+    <rect x="270" y="74" width="200" height="56" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="370" y="90">Tentativa 2 — Keyword</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="105">Detecta especialidade</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="120">ex: NEUROL+PEDIATR</text>
+    <!-- T3 -->
+    <rect x="530" y="74" width="200" height="56" rx="6" fill="#2a1e08" stroke="#d48800" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f0a832" text-anchor="middle" dominant-baseline="central" x="630" y="90">Fallback</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="630" y="105">CLÍNICA MÉDICA</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="630" y="120">produto padrão</text>
+    <!-- Down arrows to results -->
+    <line x1="110" y1="130" x2="110" y2="158" stroke="#00d4aa" stroke-width="1.2" fill="none" marker-end="url(#a5g)"/>
+    <line x1="370" y1="130" x2="370" y2="158" stroke="#00d4aa" stroke-width="1.2" fill="none" marker-end="url(#a5g)"/>
+    <line x1="630" y1="130" x2="630" y2="158" stroke="#f0a832" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <!-- Result boxes -->
+    <rect x="10" y="158" width="200" height="36" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="110" y="173">Produto encontrado ✓</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="110" y="186">vinculado ao deal</text>
+    <rect x="270" y="158" width="200" height="36" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="370" y="173">Produto encontrado ✓</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="186">via especialidade</text>
+    <rect x="530" y="158" width="200" height="36" rx="6" fill="#2a1e08" stroke="#d48800" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f0a832" text-anchor="middle" dominant-baseline="central" x="630" y="173">Produto padrão ✓</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="630" y="186">CLÍNICA MÉDICA</text>
+    <!-- Keywords bar -->
+    <rect x="10" y="208" width="720" height="24" rx="4" fill="#181c23" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="220">REUMATOLOG · NEUROL · ENDOCRIN · PEDIATR · FISIOTERAPIA · PSIQUIATR · PSICOLOG · GINECOLOG · NEFROL</text>
+  </svg>
+  </div>
+</div>
+
+<!-- F6 -->
+<div class="section" id="f6">
+  <div class="section-header">
+    <span class="section-num">F06</span>
+    <div>
+      <h2>Correção Automática de Produto Errado</h2>
+      <p>Detecta e substitui produtos incorretos em deals já existentes no CRM.</p>
+    </div>
+  </div>
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 210" role="img">
+    <title>Fluxo F06 — Correção automática de produto errado</title>
+    <defs>
+      <marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <rect x="270" y="10" width="200" height="36" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="370" y="25">GET deal_products</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="39">listar produtos atuais do deal</text>
+    <line x1="370" y1="46" x2="370" y2="66" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a6)"/>
+    <!-- Decision 1 -->
+    <rect x="240" y="66" width="260" height="44" rx="22" fill="#131820" stroke="#5a6478" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="83">Produto correto já linkado</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="99">com preço correto?</text>
+    <!-- Sim → done -->
+    <line x1="500" y1="88" x2="566" y2="88" stroke="#00d4aa" stroke-width="1" fill="none" marker-end="url(#a6)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#00d4aa" x="510" y="80">Sim</text>
+    <rect x="566" y="68" width="150" height="40" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="641" y="83">Nada a fazer ✓</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="641" y="98">deal correto</text>
+    <!-- Não → decision 2 -->
+    <line x1="370" y1="110" x2="370" y2="130" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a6)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" x="382" y="124">Não</text>
+    <rect x="240" y="130" width="260" height="40" rx="22" fill="#131820" stroke="#5a6478" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="146">Tem produtos errados</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="161">linkados?</text>
+    <!-- Sim → delete -->
+    <line x1="240" y1="150" x2="174" y2="150" stroke="#c0364a" stroke-width="1" fill="none" marker-end="url(#a6)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c0364a" x="186" y="142">Sim</text>
+    <rect x="30" y="130" width="144" height="40" rx="6" fill="#2a0e10" stroke="#c0364a" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#f05060" text-anchor="middle" dominant-baseline="central" x="102" y="146">DELETE produto</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="102" y="161">errado removido</text>
+    <!-- Both → POST correto -->
+    <line x1="102" y1="170" x2="102" y2="188" stroke="#3a4558" stroke-width="1" fill="none"/>
+    <line x1="102" y1="188" x2="278" y2="188" stroke="#3a4558" stroke-width="1" fill="none" marker-end="url(#a6)"/>
+    <line x1="370" y1="170" x2="370" y2="188" stroke="#3a4558" stroke-width="1" fill="none"/>
+    <line x1="370" y1="188" x2="360" y2="188" stroke="#3a4558" stroke-width="1" fill="none"/>
+    <rect x="278" y="178" width="200" height="28" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="378" y="192">POST produto correto com preço ✓</text>
+  </svg>
+  </div>
+</div>
+
+<!-- F7 -->
+<div class="section" id="f7">
+  <div class="section-header">
+    <span class="section-num">F07</span>
+    <div>
+      <h2>Criação Automática de Contato</h2>
+      <p>Busca contato existente pelo telefone ou cria um novo automaticamente.</p>
+    </div>
+  </div>
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 270" role="img">
+    <title>Fluxo F07 — Criação ou reutilização de contato no CRM</title>
+    <defs>
+      <marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <rect x="270" y="8" width="200" height="36" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="22">Normalizar telefone</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="36">remover DDD 0 · adicionar 9</text>
+    <line x1="370" y1="44" x2="370" y2="64" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a7)"/>
+    <rect x="250" y="64" width="240" height="36" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="370" y="78">GET /contacts?phone=</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="92">buscar no RD CRM</text>
+    <line x1="370" y1="100" x2="370" y2="120" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a7)"/>
+    <!-- Decision -->
+    <rect x="240" y="120" width="260" height="44" rx="22" fill="#131820" stroke="#5a6478" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="137">Contato encontrado?</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="153">busca por telefone normalizado</text>
+    <!-- Sim → validar (right) -->
+    <line x1="500" y1="142" x2="566" y2="142" stroke="#3a4558" stroke-width="1" fill="none" marker-end="url(#a7)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" x="510" y="134">Sim</text>
+    <rect x="566" y="122" width="152" height="40" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="642" y="137">Validar contato</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="642" y="152">GET /contacts/:id</text>
+    <line x1="642" y1="162" x2="642" y2="192" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a7)"/>
+    <rect x="566" y="192" width="152" height="40" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="642" y="207">Usar existente ✓</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="642" y="222">+ adicionar e-mail se faltar</text>
+    <!-- Não → criar (left) -->
+    <line x1="240" y1="142" x2="178" y2="142" stroke="#3a4558" stroke-width="1" fill="none"/>
+    <line x1="178" y1="142" x2="178" y2="192" stroke="#3a4558" stroke-width="1" fill="none" marker-end="url(#a7)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" x="186" y="134">Não</text>
+    <rect x="68" y="192" width="220" height="40" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="178" y="207">POST /contacts</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="178" y="222">nome · telefones · e-mail</text>
+    <line x1="178" y1="232" x2="178" y2="250" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a7)"/>
+    <rect x="68" y="250" width="220" height="14" rx="4" fill="#2a1e08" stroke="#d48800" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#f0a832" text-anchor="middle" dominant-baseline="central" x="178" y="257">422: usar ID da resposta de conflito</text>
+  </svg>
+  </div>
+</div>
+
+<!-- F8 -->
+<div class="section" id="f8">
+  <div class="section-header">
+    <span class="section-num">F08</span>
+    <div>
+      <h2>Proteção Contra Duplicidade de Deals</h2>
+      <p>Três camadas garantem que o mesmo agendamento nunca gere dois deals no CRM.</p>
+    </div>
+  </div>
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 220" role="img">
+    <title>Fluxo F08 — Três camadas anti-duplicidade</title>
+    <defs>
+      <marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <!-- Labels camadas -->
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="110" y="12">Camada 1</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="370" y="12">Camada 2</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="630" y="12">Camada 3</text>
+    <!-- C1 -->
+    <rect x="10" y="20" width="200" height="56" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="110" y="37">Guard local da rodada</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="110" y="52">ID já processado</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="110" y="66">nesta execução?</text>
+    <!-- Arrow C1 → C2 -->
+    <line x1="210" y1="48" x2="268" y2="48" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a8)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="239" y="40">Não</text>
+    <!-- C2 -->
+    <rect x="268" y="20" width="204" height="56" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="370" y="37">Cache em memória</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="52">mesmo agendamento</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="66">+ status já cacheado?</text>
+    <!-- Arrow C2 → C3 -->
+    <line x1="472" y1="48" x2="530" y2="48" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a8)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="501" y="40">Não</text>
+    <!-- C3 -->
+    <rect x="530" y="20" width="200" height="56" rx="6" fill="#0a1420" stroke="#0099ff" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#4db8ff" text-anchor="middle" dominant-baseline="central" x="630" y="37">Verificação no RD CRM</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="630" y="52">GET /deals?contact_id=X</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="630" y="66">busca #ID na nota/nome</text>
+    <!-- Pular arrows (down) from C1 and C2 -->
+    <line x1="110" y1="76" x2="110" y2="100" stroke="#c0364a" stroke-width="1" stroke-dasharray="4 3" fill="none" marker-end="url(#a8)"/>
+    <rect x="22" y="100" width="176" height="36" rx="6" fill="#2a0e10" stroke="#c0364a" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f05060" text-anchor="middle" dominant-baseline="central" x="110" y="114">Pular</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="110" y="128">ID duplicado Feegow</text>
+    <line x1="370" y1="76" x2="370" y2="100" stroke="#c0364a" stroke-width="1" stroke-dasharray="4 3" fill="none" marker-end="url(#a8)"/>
+    <rect x="282" y="100" width="176" height="36" rx="6" fill="#2a0e10" stroke="#c0364a" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f05060" text-anchor="middle" dominant-baseline="central" x="370" y="114">Pular</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="128">sem mudança no status</text>
+    <!-- C3 → decision found / not found -->
+    <line x1="630" y1="76" x2="630" y2="100" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a8)"/>
+    <rect x="542" y="100" width="176" height="40" rx="20" fill="#131820" stroke="#5a6478" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="630" y="116">Deal com #ID existe</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="630" y="130">no CRM?</text>
+    <!-- Sim → atualizar -->
+    <line x1="718" y1="120" x2="738" y2="120" stroke="#3a4558" stroke-width="1" fill="none"/>
+    <line x1="738" y1="120" x2="738" y2="164" stroke="#3a4558" stroke-width="1" fill="none" marker-end="url(#a8)"/>
+    <rect x="596" y="164" width="140" height="36" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="666" y="179">Atualizar stage</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="666" y="193">deal existente</text>
+    <!-- Não → criar -->
+    <line x1="542" y1="120" x2="482" y2="120" stroke="#3a4558" stroke-width="1" fill="none"/>
+    <line x1="482" y1="120" x2="482" y2="164" stroke="#3a4558" stroke-width="1" fill="none" marker-end="url(#a8)"/>
+    <rect x="400" y="164" width="164" height="36" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="482" y="179">Criar novo deal</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="482" y="193">+ contato + produto</text>
+  </svg>
+  </div>
+</div>
+
+<!-- F9 -->
+<div class="section" id="f9">
+  <div class="section-header">
+    <span class="section-num">F09</span>
+    <div>
+      <h2>Disparo de Eventos de Marketing</h2>
+      <p>Notifica o RD Station Marketing para disparar automações ao criar ou avançar um deal.</p>
+    </div>
+  </div>
+  <!-- Sequence diagram style SVG -->
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 230" role="img">
+    <title>Diagrama de sequência F09 — Eventos de marketing</title>
+    <defs>
+      <marker id="a9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <marker id="a9y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#d48800" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <!-- Actors -->
+    <rect x="10" y="8" width="148" height="32" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="84" y="24">Sistema Sync</text>
+    <rect x="296" y="8" width="148" height="32" rx="6" fill="#2a1e08" stroke="#d48800" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#f0a832" text-anchor="middle" dominant-baseline="central" x="370" y="24">RD Marketing</text>
+    <rect x="582" y="8" width="148" height="32" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="656" y="24">Jornada / E-mail</text>
+    <!-- Lifelines -->
+    <line x1="84" y1="40" x2="84" y2="225" stroke="#1e2530" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+    <line x1="370" y1="40" x2="370" y2="225" stroke="#1e2530" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+    <line x1="656" y1="40" x2="656" y2="225" stroke="#1e2530" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+    <!-- Evento 1 -->
+    <line x1="84" y1="70" x2="362" y2="70" stroke="#d48800" stroke-width="1.2" fill="none" marker-end="url(#a9y)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f0a832" text-anchor="middle" x="223" y="62">CLIENTE_AGENDADO</text>
+    <line x1="370" y1="84" x2="648" y2="84" stroke="#3a4558" stroke-width="1" stroke-dasharray="3 3" fill="none" marker-end="url(#a9)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="509" y="77">jornada "Agendado" dispara</text>
+    <!-- Evento 2 -->
+    <line x1="84" y1="120" x2="362" y2="120" stroke="#d48800" stroke-width="1.2" fill="none" marker-end="url(#a9y)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f0a832" text-anchor="middle" x="223" y="112">CLIENTE_CONFIRMADO</text>
+    <line x1="370" y1="134" x2="648" y2="134" stroke="#3a4558" stroke-width="1" stroke-dasharray="3 3" fill="none" marker-end="url(#a9)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="509" y="127">jornada "Confirmado" dispara</text>
+    <!-- Evento 3 -->
+    <line x1="84" y1="170" x2="362" y2="170" stroke="#d48800" stroke-width="1.2" fill="none" marker-end="url(#a9y)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f0a832" text-anchor="middle" x="223" y="162">CLIENTE_ATENDIDO</text>
+    <line x1="370" y1="184" x2="648" y2="184" stroke="#3a4558" stroke-width="1" stroke-dasharray="3 3" fill="none" marker-end="url(#a9)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" x="509" y="177">jornada "Atendido" dispara</text>
+    <!-- Condição geral -->
+    <rect x="10" y="204" width="720" height="18" rx="4" fill="#181c23" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="370" y="213">Condição: paciente deve ter e-mail cadastrado no Feegow · "Não compareceu" não dispara evento</text>
+  </svg>
+  </div>
+</div>
+
+<!-- F10 -->
+<div class="section" id="f10">
+  <div class="section-header">
+    <span class="section-num">F10</span>
+    <div>
+      <h2>Extração e Normalização de Telefones</h2>
+      <p>Todos os telefones do cadastro Feegow são extraídos e padronizados antes de buscar ou criar contato no CRM.</p>
+    </div>
+  </div>
+  <div class="dw">
+  <svg width="100%" viewBox="0 0 740 180" role="img">
+    <title>Fluxo F10 — Normalização de telefone</title>
+    <defs>
+      <marker id="a10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#3a4558" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <!-- Step 1: Extrair -->
+    <rect x="10" y="18" width="168" height="56" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="94" y="34">Extrair campos</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="94" y="49">celulares · telefones</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="94" y="63">observações</text>
+    <line x1="178" y1="46" x2="202" y2="46" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a10)"/>
+    <!-- Step 2: Normalizar -->
+    <rect x="202" y="18" width="188" height="56" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="296" y="34">Normalizar</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="296" y="49">remover DDI 55 e DDD 0</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="296" y="63">adicionar 9 se 8 dígitos</text>
+    <line x1="390" y1="46" x2="414" y2="46" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a10)"/>
+    <!-- Step 3: Deduplicar -->
+    <rect x="414" y="18" width="148" height="56" rx="6" fill="#131820" stroke="#1e2530" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="488" y="34">Deduplicar</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="488" y="49">remover repetidos</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="488" y="63">normalizar lista</text>
+    <line x1="562" y1="46" x2="586" y2="46" stroke="#3a4558" stroke-width="1.2" fill="none" marker-end="url(#a10)"/>
+    <!-- Decision -->
+    <rect x="586" y="18" width="144" height="56" rx="28" fill="#131820" stroke="#5a6478" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="658" y="38">Tem telefone</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="658" y="53">válido?</text>
+    <!-- Sim → usar -->
+    <line x1="658" y1="74" x2="658" y2="104" stroke="#00d4aa" stroke-width="1.2" fill="none" marker-end="url(#a10)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#00d4aa" x="666" y="94">Sim</text>
+    <rect x="560" y="104" width="196" height="36" rx="6" fill="#0a1e1a" stroke="#00d4aa" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="11" fill="#00d4aa" text-anchor="middle" dominant-baseline="central" x="658" y="119">Usar 1º número</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="658" y="133">buscar contato no RD CRM</text>
+    <!-- Não → pular -->
+    <line x1="586" y1="46" x2="482" y2="46" stroke="#c0364a" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+    <line x1="482" y1="46" x2="482" y2="104" stroke="#c0364a" stroke-width="1" stroke-dasharray="4 3" fill="none" marker-end="url(#a10)"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="9" fill="#c0364a" x="486" y="90">Não</text>
+    <rect x="384" y="104" width="196" height="36" rx="6" fill="#2a0e10" stroke="#c0364a" stroke-width="1"/>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#f05060" text-anchor="middle" dominant-baseline="central" x="482" y="119">Pular paciente</text>
+    <text font-family="IBM Plex Mono,monospace" font-size="10" fill="#c8d0dc" text-anchor="middle" dominant-baseline="central" x="482" y="133">sem telefone válido</text>
+  </svg>
+  </div>
+</div>
+
+<hr>
+
+<!-- Preços -->
+<div class="section" id="precos">
+  <div class="section-header">
+    <span class="section-num">REF</span>
+    <div><h2>Tabela de Preços por Especialidade</h2></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Especialidade</th><th>Particular</th><th>Convênio</th></tr></thead>
+    <tbody>
+      <tr><td>CLÍNICA MÉDICA</td><td class="pv">R$ 250,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>PEDIATRIA</td><td class="pv">R$ 250,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>PSICOLOGIA</td><td class="pv">R$ 150,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>FISIOTERAPIA (todas as modalidades)</td><td class="pv">R$ 120,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>PSIQUIATRIA</td><td class="pv">R$ 300,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>GINECOLOGIA E OBSTETRÍCIA</td><td class="pv">R$ 300,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>ENDOCRINOLOGIA</td><td class="pv">R$ 350,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>NEFROLOGIA</td><td class="pv">R$ 350,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>NEFROLOGIA PEDIATRICA</td><td class="pv">R$ 350,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>PSIQUIATRIA INFANTIL</td><td class="pv">R$ 350,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>NEUROLOGIA</td><td class="pv">R$ 400,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>REUMATOLOGIA</td><td class="pv">R$ 400,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>ENDOCRINOLOGIA PEDIATRICA</td><td class="pv">R$ 400,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>NEUROLOGIA PEDIATRICA</td><td class="pv">R$ 450,00</td><td class="pz">R$ 0,00</td></tr>
+      <tr><td>REUMATOLOGIA PEDIATRICA</td><td class="pv">R$ 450,00</td><td class="pz">R$ 0,00</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- Limites -->
+<div class="section" id="limites">
+  <div class="section-header">
+    <span class="section-num">REF</span>
+    <div><h2>Limitações e Comportamentos Esperados</h2></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Situação</th><th>Comportamento</th></tr></thead>
+    <tbody>
+      <tr><td>Agendamento cancelado no Feegow</td><td>Move o deal para o stage "Não compareceu" — não exclui o deal</td></tr>
+      <tr><td>Agendamentos de dias anteriores</td><td>Não são processados — apenas hoje e amanhã</td></tr>
+      <tr><td>Paciente sem telefone no Feegow</td><td>Agendamento ignorado</td></tr>
+      <tr><td>Paciente sem e-mail no Feegow</td><td>Deal criado normalmente, evento de marketing não é disparado</td></tr>
+      <tr><td>Mais de 10 novos deals por rodada</td><td>Excedentes ficam como "pendentes" e são processados nas próximas rodadas</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+</main>
+</div>
+</body>
+</html>
